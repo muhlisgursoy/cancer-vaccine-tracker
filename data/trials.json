@@ -1,0 +1,119 @@
+{
+  "site": {
+    "domain": "cancercure.live",
+    "last_checked": "2026-12-14T12:00:00Z",
+    "lead_candidate_id": "NCT05933577"
+  },
+  "rubric": [
+    { "stage": 1, "label": "AI & Lab Design", "range": "0-20%" },
+    { "stage": 2, "label": "Safety Check", "range": "20-40%" },
+    { "stage": 3, "label": "First Proof", "range": "40-65%" },
+    { "stage": 4, "label": "Final Human Trials", "range": "65-85%" },
+    { "stage": 5, "label": "Official Review", "range": "85-95%" },
+    { "stage": 6, "label": "Approved", "range": "100%" }
+  ],
+  "ticker": [
+    {
+      "date": "Dec 2026",
+      "text": "Breast Cancer (GLSI-100): Phase 3 FLAMINGO-01 reports 98.3% 1-year recurrence-free rate at SABCS."
+    },
+    {
+      "date": "Nov 2026",
+      "text": "Leukemia (Galinpepimut-S): Phase 3 REGAL trial cuts death risk by 41%; FDA filing targeted for H1 2027."
+    },
+    {
+      "date": "Oct 2026",
+      "text": "Melanoma (Intismeran autogene): Phase 3 INTerpath-001 cuts recurrence by 42%; regulatory talks underway."
+    },
+    {
+      "date": "Oct 2026",
+      "text": "Brain Cancer (SurVaxM): Phase 2b SURVIVE trial shows survival benefit in newly diagnosed glioblastoma."
+    }
+  ],
+  "candidates": [
+    {
+      "nct_id": "NCT05933577",
+      "cancer_type": "Melanoma (Skin)",
+      "vaccine_name": "Intismeran autogene (V940)",
+      "sponsor": "Moderna & Merck",
+      "phase": "Phase 3 (Completed Primary Endpoint)",
+      "api_status": "ACTIVE_NOT_RECRUITING",
+      "stage_step": 5,
+      "progress_percent": 85,
+      "headline": "First personalized mRNA vaccine passed final human trials — preparing for official regulatory review.",
+      "summary": "Custom-built from each patient's own tumor DNA to train T-cells against up to 34 cancer mutations. In Phase 3 (INTerpath-001), combining it with pembrolizumab cut melanoma recurrence or death by 42% compared to standard immunotherapy alone.",
+      "source_url": "https://clinicaltrials.gov/study/NCT05933577",
+      "last_milestone_date": "2026-10-24"
+    },
+    {
+      "nct_id": "NCT04229979",
+      "cancer_type": "Leukemia (AML)",
+      "vaccine_name": "Galinpepimut-S (GPS)",
+      "sponsor": "SELLAS Life Sciences",
+      "phase": "Phase 3 (Positive Topline)",
+      "api_status": "ACTIVE_NOT_RECRUITING",
+      "stage_step": 5,
+      "progress_percent": 85,
+      "headline": "Passed Phase 3 survival goal; FDA Biologics License submission targeted for early 2027.",
+      "summary": "Targets the WT1 protein found on acute myeloid leukemia cells to prevent relapse in patients in second remission. The Phase 3 REGAL trial extended median overall survival to 24.0 months versus 14.7 months on standard care.",
+      "source_url": "https://clinicaltrials.gov/study/NCT04229979",
+      "last_milestone_date": "2026-11-17"
+    },
+    {
+      "nct_id": "NCT05232916",
+      "cancer_type": "Breast Cancer (HER2+)",
+      "vaccine_name": "GLSI-100 (GP2 + GM-CSF)",
+      "sponsor": "Greenwich LifeSciences",
+      "phase": "Phase 3 (Recruiting)",
+      "api_status": "RECRUITING",
+      "stage_step": 4,
+      "progress_percent": 74,
+      "headline": "In global Phase 3 trials after surgery to prevent HER2-positive breast cancer from returning.",
+      "summary": "A peptide vaccine designed to stimulate immune memory against the HER2 protein after standard breast cancer surgery and therapy. Early Phase 3 FLAMINGO-01 data presented in December 2026 showed a 98.3% invasive breast cancer-free rate at one year.",
+      "source_url": "https://clinicaltrials.gov/study/NCT05232916",
+      "last_milestone_date": "2026-12-10"
+    },
+    {
+      "nct_id": "NCT06077760",
+      "cancer_type": "Lung Cancer (NSCLC)",
+      "vaccine_name": "Intismeran autogene (V940)",
+      "sponsor": "Moderna & Merck",
+      "phase": "Phase 3 (Active)",
+      "api_status": "ACTIVE_NOT_RECRUITING",
+      "stage_step": 4,
+      "progress_percent": 70,
+      "headline": "Testing personalized mRNA neoantigen therapy in large-scale Phase 3 lung cancer trials.",
+      "summary": "Applies the same individualized tumor-sequencing mRNA technology used in melanoma to resected non-small cell lung cancer. Enrolled patients across more than 200 global clinical sites to test whether it prevents post-surgery relapse.",
+      "source_url": "https://clinicaltrials.gov/study/NCT06077760",
+      "last_milestone_date": "2026-11-17"
+    },
+    {
+      "nct_id": "NCT05163080",
+      "cancer_type": "Brain (Glioblastoma)",
+      "vaccine_name": "SurVaxM",
+      "sponsor": "MimiVax & Roswell Park",
+      "phase": "Phase 2b (Results Reported)",
+      "api_status": "ACTIVE_NOT_RECRUITING",
+      "stage_step": 3,
+      "progress_percent": 60,
+      "headline": "Completed randomized Phase 2b testing for newly diagnosed aggressive brain tumors.",
+      "summary": "Trains the immune system to target survivin, a protein that helps glioblastoma cells resist chemotherapy and radiation. Phase 2b SURVIVE results showed extended median overall survival across patients, with statistically significant gains in patients aged 65 and under.",
+      "source_url": "https://clinicaltrials.gov/study/NCT05163080",
+      "last_milestone_date": "2026-10-07"
+    },
+    {
+      "nct_id": "NCT05968326",
+      "cancer_type": "Pancreatic Cancer",
+      "vaccine_name": "Autogene cevumeran (BNT122)",
+      "sponsor": "BioNTech & Genentech",
+      "phase": "Phase 2 (Active)",
+      "api_status": "ACTIVE_NOT_RECRUITING",
+      "stage_step": 3,
+      "progress_percent": 55,
+      "headline": "Phase 2 recruitment complete; tracking long-term immune protection after pancreatic surgery.",
+      "summary": "An individualized mRNA vaccine tailored to up to 20 neoantigens from a patient's surgically removed pancreatic tumor, paired with immunotherapy and chemotherapy. The global IMCODE003 trial has finished enrolling 260 patients and is monitoring disease-free survival.",
+      "source_url": "https://clinicaltrials.gov/study/NCT05968326",
+      "last_milestone_date": "2026-12-04"
+    }
+  ]
+}
