@@ -37,7 +37,7 @@ jobs:
           branch: scout/clinical-update
           delete-branch: true
           commit-message: 'data: verified ClinicalTrials.gov update'
-          title: ${{ steps.scout.outputs.has_halt == 'true' && 'ALERT: Clinical Trial Halt Detected — Review Required' || 'Clinical Scout: Verified Trial Update Detected' }}
+          title: "${{ steps.scout.outputs.has_halt == 'true' && 'ALERT: Clinical Trial Halt Detected — Review Required' || 'Clinical Scout: Verified Trial Update Detected' }}"
           body-path: scout_pr_body.md
           add-paths: data/trials.json
 
