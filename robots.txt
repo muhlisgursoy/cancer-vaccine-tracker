@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cancercure.live/sitemap.xml
