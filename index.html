@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CancerCure.live — Live Clinical Cancer Vaccine Tracker</title>
+  <meta name="description" content="Track verified global cancer vaccine clinical trials in real time. Calibrated 0–100% progress bar synced to ClinicalTrials.gov covering melanoma, leukemia, breast, lung, brain, and pancreatic cancer vaccines.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="canonical" href="https://cancercure.live/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338BDF8' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpath d='M18 16c10 10 18 22 28 32M46 16c-10 10-18 22-28 32' stroke='%2338BDF8' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='22' y1='22' x2='42' y2='22' stroke='%230EA5E9' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='26' y1='32' x2='38' y2='32' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='22' y1='42' x2='42' y2='42' stroke='%230EA5E9' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CancerCure.live">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://cancercure.live/">
+  <meta property="og:title" content="CancerCure.live — Live Clinical Cancer Vaccine Tracker">
+  <meta property="og:description" content="Real-time clinical trial progress bar tracking therapeutic mRNA and peptide cancer vaccines from Phase 2 through FDA/EMA review, backed directly by ClinicalTrials.gov.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://cancercure.live/">
+  <meta name="twitter:title" content="CancerCure.live — Live Clinical Cancer Vaccine Tracker">
+  <meta name="twitter:description" content="Verified global cancer vaccine progress at a glance. Live clinical milestones backed by ClinicalTrials.gov.">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "CancerCure.live",
+    "url": "https://cancercure.live/",
+    "description": "Independent live clinical cancer vaccine tracker translating verified ClinicalTrials.gov milestones into a standardized 0–100% progress bar."
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#0B1120',
+        'on-canvas': '#F8FAFC',
+        'surface': '#111827',
+        'on-surface': '#F8FAFC',
+        'surface-elevated': '#0D1424',
+        'on-surface-elevated': '#F8FAFC',
+        'surface-track': '#070B14',
+        'on-surface-track': '#F8FAFC',
+        'border-subtle': '#1E293B',
+        'primary': '#0EA5E9',
+        'on-primary': '#0B1120',
+        'primary-glow': '#38BDF8',
+        'text-secondary': '#94A3B8',
+        'text-muted': '#64748B',
+        'success': '#10B981',
+        'on-success': '#0B1120',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"JetBrains Mono"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['64px', { lineHeight: '68px', letterSpacing: '-2px', fontWeight: '800' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-expand': '220ms',
+        'shimmer': '2800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-expand': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .canvas-radial-bg {
+      background-color: #0B1120;
+      background-image: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(14, 165, 233, 0.14), transparent 70%);
+    }
+
+    .hero-pct-glow {
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      text-shadow: 0 0 36px rgba(56, 189, 248, 0.48), 0 0 72px rgba(14, 165, 233, 0.25);
+    }
+
+    @media (min-width: 640px) {
+      .hero-pct-glow {
+        font-size: clamp(88px, 8vw, 112px);
+      }
+    }
+
+    .hero-canvas-mask {
+      mask-image: radial-gradient(ellipse 94% 88% at 50% 46%, black 52%, transparent 98%);
+      -webkit-mask-image: radial-gradient(ellipse 94% 88% at 50% 46%, black 52%, transparent 98%);
+    }
+
+    .hero-center-vignette {
+      background: radial-gradient(
+        ellipse 56% 46% at 50% 30%,
+        rgba(11, 17, 32, 0.90) 0%,
+        rgba(11, 17, 32, 0.68) 48%,
+        rgba(11, 17, 32, 0.18) 78%,
+        rgba(11, 17, 32, 0) 100%
+      );
+    }
+
+    .cure-chamber {
+      background-color: #060A13;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(30, 41, 59, 0.8);
+      background-image: linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 5% 100%;
+    }
+
+    .cure-bar-fill {
+      background: linear-gradient(90deg, #0EA5E9 0%, #38BDF8 100%);
+      box-shadow: 0 0 28px rgba(14, 165, 233, 0.52);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cure-beacon-tip {
+      background-color: #F8FAFC;
+      box-shadow: 0 0 14px 4px rgba(56, 189, 248, 0.9), 0 0 28px 8px rgba(14, 165, 233, 0.65);
+    }
+
+    .cure-bar-mini {
+      background: linear-gradient(90deg, #0EA5E9 0%, #38BDF8 100%);
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.3);
+    }
+
+    .cure-bar-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(248, 250, 252, 0.22) 45%,
+        rgba(248, 250, 252, 0.35) 50%,
+        rgba(248, 250, 252, 0.22) 55%,
+        transparent 100%
+      );
+      transform: translateX(-100%);
+      animation: cureShimmer 3.2s ease-in-out infinite;
+    }
+
+    @keyframes cureShimmer {
+      0% { transform: translateX(-100%); }
+      55%, 100% { transform: translateX(120%); }
+    }
+
+    .ticker-marquee {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 48s linear infinite;
+    }
+
+    .ticker-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cure-bar-shimmer::after,
+      .ticker-marquee,
+      .animate-pulse {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased">
+  <div class="min-h-screen canvas-radial-bg flex flex-col">
+
+    <!-- 1. Sticky Top Ticker Bar -->
+    <header class="sticky top-0 z-30 w-full bg-surface-elevated border-b border-border-subtle">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-11 flex items-center gap-3">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 border border-primary-glow/30 text-primary-glow">
+          <span class="w-2 h-2 rounded-full bg-primary-glow animate-pulse" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase whitespace-nowrap">Live Clinical Tracker</span>
+        </span>
+
+        <div class="relative flex-1 overflow-hidden" aria-label="Recent clinical trial milestones">
+          <div id="live-ticker-marquee" class="ticker-marquee flex items-center gap-8">
+            <div class="flex items-center gap-8 shrink-0">
+              <span class="font-mono text-mono-sm text-text-secondary whitespace-nowrap tabular-nums">
+                Syncing verified clinical milestones from ClinicalTrials.gov&hellip;
+              </span>
+            </div>
+            <div class="flex items-center gap-8 shrink-0" aria-hidden="true">
+              <span class="font-mono text-mono-sm text-text-secondary whitespace-nowrap tabular-nums">
+                Syncing verified clinical milestones from ClinicalTrials.gov&hellip;
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-section">
+
+      <!-- 2. Minimal Brand Row -->
+      <section aria-label="Brand and API sync status" class="flex flex-wrap items-center justify-between gap-4">
+        <a href="index.html" class="inline-flex items-center gap-2.5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-glow rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary/15 border border-primary-glow/30 text-primary-glow">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">biotech</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-canvas tracking-tight">
+            CancerCure<span class="text-primary-glow">.live</span>
+          </span>
+        </a>
+
+        <!-- COMPONENT: badge-metadata -->
+        <span data-component-id="badge-metadata" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary tabular-nums">
+          <span class="material-symbols-outlined text-body-md text-primary-glow" aria-hidden="true">sync</span>
+          <span id="api-sync-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm">Last API Sync: Loading&hellip;</span>
+        </span>
+      </section>
+
+      <!-- 3. Hero Vaccine Progress Centerpiece (Above the Fold) -->
+      <section id="hero-section" aria-labelledby="hero-vaccine-title" class="relative py-10 sm:py-14 flex flex-col items-center gap-8 overflow-hidden">
+        <!-- Lightweight 60fps 3D DNA / mRNA Double Helix Canvas Background -->
+        <div class="pointer-events-none absolute inset-0 hero-canvas-mask" aria-hidden="true">
+          <canvas id="hero-helix-canvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Soft Center Vignette Behind Headline & Readout for Maximum Contrast -->
+        <div class="pointer-events-none absolute inset-0 hero-center-vignette" aria-hidden="true"></div>
+
+        <!-- Centered Eyebrow & Giant Monumental Number -->
+        <div class="relative z-10 flex flex-col items-center text-center gap-4 max-w-3xl">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/15 border border-primary-glow/30 text-primary-glow">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-glow animate-pulse" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">
+              Global Cancer Vaccine Progress &middot; Lead Candidate
+            </span>
+          </span>
+
+          <div class="flex flex-col items-center gap-2">
+            <div class="flex flex-col items-center gap-1.5">
+              <span id="hero-pct-readout" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-hero" class="font-display font-extrabold text-primary-glow hero-pct-glow tabular-nums">0%</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest text-primary-glow">
+                Toward First Approval
+              </span>
+            </div>
+
+            <h1 id="hero-vaccine-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-canvas text-balance mt-1">
+              Loading latest verified clinical cancer vaccine milestone&hellip;
+            </h1>
+
+            <p id="hero-lead-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary text-pretty">
+              Syncing lead candidate telemetry&hellip;
+            </p>
+          </div>
+        </div>
+
+        <!-- Calibrated Scientific Progress Bar (The Star of the Page) -->
+        <div class="relative z-10 w-full flex flex-col gap-2.5">
+          <div id="hero-progressbar" class="relative w-full h-9 sm:h-11 rounded-full cure-chamber p-1.5" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Global cancer vaccine progress toward first approval">
+            <!-- Vertical Milestone Tick Marks along the bar -->
+            <div class="pointer-events-none absolute inset-y-1 left-0 right-0 z-20" aria-hidden="true">
+              <div class="absolute top-0 bottom-0 border-l border-on-canvas/20" style="left: 20%;"></div>
+              <div class="absolute top-0 bottom-0 border-l border-on-canvas/20" style="left: 40%;"></div>
+              <div class="absolute top-0 bottom-0 border-l border-on-canvas/20" style="left: 65%;"></div>
+              <div class="absolute top-0 bottom-0 border-l border-primary-glow/60" style="left: 85%;"></div>
+            </div>
+
+            <!-- Glowing Sky-Blue Fill Bar with Shimmer -->
+            <div id="hero-bar-fill" class="relative h-full rounded-full cure-bar-fill cure-bar-shimmer" style="width: 0%;"></div>
+
+            <!-- Bright Glowing White-Cyan Live Pulse Edge / Beacon -->
+            <div id="hero-bar-beacon" class="pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-30 flex items-center justify-center opacity-0 transition-opacity duration-300" style="left: 0%;" aria-hidden="true">
+              <span class="w-3.5 h-3.5 rounded-full cure-beacon-tip animate-pulse"></span>
+            </div>
+          </div>
+
+          <!-- Calibrated Instrument Tick Labels -->
+          <div class="relative w-full h-4 font-mono text-mono-sm text-text-secondary tabular-nums" aria-hidden="true">
+            <span class="absolute left-0">0%</span>
+            <span class="absolute -translate-x-1/2" style="left: 20%;">20%</span>
+            <span class="absolute -translate-x-1/2" style="left: 40%;">40%</span>
+            <span class="absolute -translate-x-1/2" style="left: 65%;">65%</span>
+            <span class="absolute -translate-x-1/2 text-primary-glow" style="left: 85%;">85%</span>
+            <span class="absolute right-0">100%</span>
+          </div>
+        </div>
+
+        <!-- Connected 6-Node Timeline Track & 3-Stat Telemetry Strip -->
+        <div class="relative z-10 w-full flex flex-col gap-5">
+          <!-- Sleek Horizontal 6-Node Connected Timeline Track (Populated from rubric[]) -->
+          <div id="hero-timeline-track" class="relative grid grid-cols-3 md:grid-cols-6 gap-y-4 gap-x-2 pt-2" role="list" aria-label="Clinical development milestones">
+            <div class="hidden md:block absolute top-4 -translate-y-1/2 left-[8.333%] right-[8.333%] h-0.5 bg-border-subtle z-0" aria-hidden="true">
+              <div id="hero-timeline-fill" class="h-full bg-primary-glow transition-all duration-1000 ease-out" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Tight 3-Column Mini Telemetry Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 bg-surface-elevated border border-border-subtle rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-border-subtle">
+            <div class="px-5 py-3.5 flex items-center justify-center sm:justify-start gap-3">
+              <span id="stat-total-trials" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary-glow tabular-nums">&mdash;</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Flagship Trials Tracked</span>
+            </div>
+            <div class="px-5 py-3.5 flex items-center justify-center gap-3">
+              <span id="stat-passed-phase3" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary-glow tabular-nums">&mdash;</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Passed Phase 3 Trials</span>
+            </div>
+            <div class="px-5 py-3.5 flex items-center justify-center sm:justify-end gap-3">
+              <span id="stat-earliest-approval" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary-glow tabular-nums">2027</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Earliest Projected Approval</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Progress by Cancer Type (2-Column Telemetry Card Grid) -->
+      <section aria-labelledby="cancer-types-heading" class="flex flex-col gap-5">
+        <!-- Section Header with Dynamic Filter Pills -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <h2 id="cancer-types-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-canvas">
+              Progress by Cancer Type
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              Cancer is over 100 distinct diseases. Select any card for the plain-English summary and official trial record.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0" role="tablist" aria-label="Filter trials by clinical phase">
+            <button type="button" role="tab" aria-selected="true" data-filter-btn="all" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-glow">
+              <span id="filter-label-all" data-design-text-token="label-sm">All</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-btn="phase3" class="px-3.5 py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-on-surface hover:border-primary-glow/40 font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-glow">
+              <span id="filter-label-phase3" data-design-text-token="label-sm">Phase 3 &amp; Review</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-btn="phase2" class="px-3.5 py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-on-surface hover:border-primary-glow/40 font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-glow">
+              <span id="filter-label-phase2" data-design-text-token="label-sm">Phase 2</span>
+            </button>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="bg-surface-elevated border border-primary-glow/30 rounded-lg p-5 font-body text-body-md text-text-secondary">
+            JavaScript is required to load live clinical trial data from <code class="font-mono text-primary-glow">./data/trials.json</code>. Please enable JavaScript in your browser.
+          </div>
+        </noscript>
+
+        <!-- 2-Column Telemetry Card Grid (Populated dynamically from candidates[]) -->
+        <div id="telemetry-card-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start" aria-live="polite">
+          <div class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col gap-3 animate-pulse">
+            <div class="h-5 w-40 rounded bg-border-subtle"></div>
+            <div class="h-3 w-56 rounded bg-border-subtle"></div>
+            <div class="h-3 w-full rounded-full bg-surface-track"></div>
+            <div class="h-4 w-3/4 rounded bg-border-subtle"></div>
+          </div>
+          <div class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col gap-3 animate-pulse">
+            <div class="h-5 w-36 rounded bg-border-subtle"></div>
+            <div class="h-3 w-52 rounded bg-border-subtle"></div>
+            <div class="h-3 w-full rounded-full bg-surface-track"></div>
+            <div class="h-4 w-3/4 rounded bg-border-subtle"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Plain-English Explainer & Trust Footer -->
+      <section aria-labelledby="explainer-heading" class="flex flex-col gap-8">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-elevated border border-border-subtle rounded-lg p-6 flex flex-col gap-3">
+          <header class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-md text-primary-glow" aria-hidden="true">info</span>
+            <h2 id="explainer-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface-elevated">
+              How to Read This Bar
+            </h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            Unlike preventive vaccines for viruses, therapeutic cancer vaccines train a patient&#39;s own immune system to recognize and destroy existing tumor cells. Each percentage reflects the highest verified clinical trial stage reached by a leading candidate for that cancer type, from early lab design (0&ndash;20%) through final Phase 3 human trials (65&ndash;85%) to regulatory approval (100%). Progress is synced from official public trial registries so patients, families, and researchers can verify every milestone at the source.
+          </p>
+        </article>
+
+        <footer class="border-t border-border-subtle pt-6 pb-4 flex flex-col gap-4">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            <strong class="font-label text-on-canvas">Not Medical Advice:</strong> CancerCure.live is an independent clinical trial telemetry tracker for informational purposes only. It does not provide medical advice, diagnosis, or treatment recommendations &mdash; always consult a qualified oncologist regarding clinical trial eligibility.
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-5">
+              <a href="methodology.html" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary hover:text-primary-glow transition-colors duration-state-change ease-state-change">Methodology &amp; Disclaimer</a>
+              <a href="about.html" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary hover:text-primary-glow transition-colors duration-state-change ease-state-change">About</a>
+              <a href="privacy.html" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary hover:text-primary-glow transition-colors duration-state-change ease-state-change">Privacy Policy</a>
+            </nav>
+            <a href="about.html#support" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary hover:text-primary-glow transition-colors duration-state-change ease-state-change">
+              Support Domain Renewal
+            </a>
+          </div>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      /* --------------------------------------------------------------------
+       * Security & Formatting Utilities
+       * ------------------------------------------------------------------ */
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeUrl(url) {
+        try {
+          var parsed = new URL(String(url || ''), window.location.href);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (err) {
+          /* fall back to ClinicalTrials.gov root */
+        }
+        return 'https://clinicaltrials.gov/';
+      }
+
+      function formatSyncDate(isoString) {
+        var dt = new Date(isoString);
+        if (isNaN(dt.getTime())) return 'Unavailable';
+        var formatted = new Intl.DateTimeFormat('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          timeZone: 'UTC'
+        }).format(dt);
+        return formatted + ' (UTC)';
+      }
+
+      function formatMilestoneDate(ymd, includeDay) {
+        if (!ymd) return '';
+        var str = String(ymd).trim();
+        var dt = /^\d{4}-\d{2}-\d{2}$/.test(str) ? new Date(str + 'T00:00:00Z') : new Date(str);
+        if (isNaN(dt.getTime())) return str;
+        var opts = includeDay
+          ? { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }
+          : { month: 'short', year: 'numeric', timeZone: 'UTC' };
+        return new Intl.DateTimeFormat('en-US', opts).format(dt);
+      }
+
+      /* --------------------------------------------------------------------
+       * 1. Hero 60fps 3D DNA / mRNA Double Helix Canvas Engine
+       * ------------------------------------------------------------------ */
+      function initHelixCanvas() {
+        var canvas = document.getElementById('hero-helix-canvas');
+        var heroSection = document.getElementById('hero-section');
+        if (!canvas || !heroSection) return;
+
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        var width = 0;
+        var height = 0;
+        var dpr = 1;
+        var rafId = null;
+        var isVisible = true;
+        var lastTime = 0;
+        var phase = 0.65;
+
+        // Smooth desktop mouse parallax
+        var isFinePointer = window.matchMedia('(pointer: fine)').matches;
+        var targetParallaxX = 0;
+        var targetParallaxY = 0;
+        var parallaxX = 0;
+        var parallaxY = 0;
+
+        // Pre-rendered offscreen glow sprites for fast 60fps bloom/bokeh
+        function createGlowSprite(innerColor, midColor, outerColor) {
+          var sprite = document.createElement('canvas');
+          sprite.width = 64;
+          sprite.height = 64;
+          var sctx = sprite.getContext('2d');
+          var grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+          grad.addColorStop(0, innerColor);
+          grad.addColorStop(0.24, midColor);
+          grad.addColorStop(0.62, outerColor);
+          grad.addColorStop(1, 'rgba(14, 165, 233, 0)');
+          sctx.fillStyle = grad;
+          sctx.fillRect(0, 0, 64, 64);
+          return sprite;
+        }
+
+        var spriteBright = createGlowSprite(
+          'rgba(248, 250, 252, 0.95)',
+          'rgba(56, 189, 248, 0.72)',
+          'rgba(14, 165, 233, 0.16)'
+        );
+        var spriteDeep = createGlowSprite(
+          'rgba(56, 189, 248, 0.80)',
+          'rgba(14, 165, 233, 0.44)',
+          'rgba(14, 165, 233, 0.08)'
+        );
+
+        // 26 softly drifting microscopic ambient particles
+        var PARTICLE_COUNT = 26;
+        var particles = [];
+        for (var p = 0; p < PARTICLE_COUNT; p++) {
+          var seed = (p * 9301 + 49297) % 233280;
+          var r1 = seed / 233280;
+          var r2 = ((p * 7331 + 17389) % 233280) / 233280;
+          var r3 = ((p * 4219 + 8191) % 233280) / 233280;
+          particles.push({
+            nx: r1,
+            ny: r2,
+            z: (r3 - 0.5) * 320,
+            vx: (r3 - 0.5) * 0.008,
+            vy: -0.004 - r1 * 0.007,
+            wobbleAmp: 0.006 + r2 * 0.012,
+            wobbleFreq: 0.35 + r3 * 0.45,
+            wobbleOffset: r1 * Math.PI * 2,
+            size: 1.4 + r2 * 2.4,
+            bright: p % 3 === 0
+          });
+        }
+
+        function resize() {
+          var rect = heroSection.getBoundingClientRect();
+          width = Math.max(300, Math.round(rect.width));
+          height = Math.max(320, Math.round(rect.height));
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (reducedMotionQuery.matches) {
+            renderFrame(0);
+          }
+        }
+
+        function projectPoint(lx, ly, lz, cosTilt, sinTilt, cosPitch, sinPitch, cosYaw, sinYaw, cx, cy) {
+          // Z-axis diagonal tilt
+          var tx = lx * cosTilt - ly * sinTilt;
+          var ty = lx * sinTilt + ly * cosTilt;
+          var tz = lz;
+
+          // Gentle Y-axis yaw (parallax)
+          var yx = tx * cosYaw + tz * sinYaw;
+          var yy = ty;
+          var yz = -tx * sinYaw + tz * cosYaw;
+
+          // Gentle X-axis pitch
+          var px = yx;
+          var py = yy * cosPitch - yz * sinPitch;
+          var pz = yy * sinPitch + yz * cosPitch;
+
+          var fov = 720;
+          var cameraZ = 300;
+          var depth = fov + pz + cameraZ;
+          var scale = fov / Math.max(120, depth);
+          return {
+            x: cx + px * scale,
+            y: cy + py * scale,
+            z: pz,
+            scale: scale
+          };
+        }
+
+        function renderFrame(dt) {
+          ctx.clearRect(0, 0, width, height);
+
+          var reduced = reducedMotionQuery.matches;
+          if (!reduced) {
+            phase += dt * 0.34;
+            parallaxX += (targetParallaxX - parallaxX) * Math.min(1, dt * 3.8);
+            parallaxY += (targetParallaxY - parallaxY) * Math.min(1, dt * 3.8);
+          } else {
+            parallaxX = 0;
+            parallaxY = 0;
+          }
+
+          var cx = width * 0.5 + parallaxX * 16;
+          var cy = height * 0.36 + parallaxY * 10;
+
+          var span = width * 1.16;
+          var radius = Math.max(44, Math.min(height * 0.21, width * 0.125, 102));
+          var pairCount = width < 520 ? 26 : 36;
+          var turns = width < 520 ? 1.85 : 2.25;
+
+          var tilt = -0.23; // ~ -13.2 deg calm diagonal sweep
+          var pitch = 0.14 + parallaxY * 0.14;
+          var yaw = parallaxX * 0.14;
+
+          var cosTilt = Math.cos(tilt);
+          var sinTilt = Math.sin(tilt);
+          var cosPitch = Math.cos(pitch);
+          var sinPitch = Math.sin(pitch);
+          var cosYaw = Math.cos(yaw);
+          var sinYaw = Math.sin(yaw);
+
+          var strandA = new Array(pairCount);
+          var strandB = new Array(pairCount);
+          var drawQueue = [];
+
+          for (var i = 0; i < pairCount; i++) {
+            var frac = i / (pairCount - 1);
+            var u = (frac - 0.5) * span;
+            var angle = frac * Math.PI * 2 * turns + phase;
+
+            var sinA = Math.sin(angle);
+            var cosA = Math.cos(angle);
+
+            var ptA = projectPoint(u, sinA * radius, cosA * radius, cosTilt, sinTilt, cosPitch, sinPitch, cosYaw, sinYaw, cx, cy);
+            var ptB = projectPoint(u, -sinA * radius, -cosA * radius, cosTilt, sinTilt, cosPitch, sinPitch, cosYaw, sinYaw, cx, cy);
+
+            strandA[i] = ptA;
+            strandB[i] = ptB;
+
+            // Base-pair rung connecting strand A and strand B
+            drawQueue.push({
+              type: 'rung',
+              z: (ptA.z + ptB.z) * 0.5,
+              a: ptA,
+              b: ptB
+            });
+
+            // Nucleotide nodes
+            drawQueue.push({
+              type: 'node',
+              z: ptA.z,
+              pt: ptA,
+              strand: 0
+            });
+            drawQueue.push({
+              type: 'node',
+              z: ptB.z,
+              pt: ptB,
+              strand: 1
+            });
+          }
+
+          // Backbone curve segments connecting consecutive nucleotides
+          for (var j = 0; j < pairCount - 1; j++) {
+            drawQueue.push({
+              type: 'backbone',
+              z: (strandA[j].z + strandA[j + 1].z) * 0.5,
+              a: strandA[j],
+              b: strandA[j + 1],
+              strand: 0
+            });
+            drawQueue.push({
+              type: 'backbone',
+              z: (strandB[j].z + strandB[j + 1].z) * 0.5,
+              a: strandB[j],
+              b: strandB[j + 1],
+              strand: 1
+            });
+          }
+
+          // Update & enqueue microscopic ambient particles
+          var timeNow = phase * 2.2;
+          for (var k = 0; k < particles.length; k++) {
+            var ptcl = particles[k];
+            if (!reduced) {
+              ptcl.nx += ptcl.vx * dt;
+              ptcl.ny += ptcl.vy * dt;
+              if (ptcl.ny < -0.05) ptcl.ny = 1.05;
+              if (ptcl.nx < -0.05) ptcl.nx = 1.05;
+              if (ptcl.nx > 1.05) ptcl.nx = -0.05;
+            }
+            var wobbleX = Math.sin(timeNow * ptcl.wobbleFreq + ptcl.wobbleOffset) * ptcl.wobbleAmp * width;
+            var depthFactor = 1 - (ptcl.z + 160) / 320;
+            var px = ptcl.nx * width + wobbleX + parallaxX * (8 + depthFactor * 14);
+            var py = ptcl.ny * height + parallaxY * (6 + depthFactor * 10);
+            drawQueue.push({
+              type: 'particle',
+              z: ptcl.z,
+              x: px,
+              y: py,
+              size: ptcl.size * (0.7 + depthFactor * 0.6),
+              alpha: 0.14 + depthFactor * 0.36,
+              bright: ptcl.bright
+            });
+          }
+
+          // Depth sort back-to-front (largest z is farthest away)
+          drawQueue.sort(function (a, b) {
+            return b.z - a.z;
+          });
+
+          // Render sorted primitives
+          for (var q = 0; q < drawQueue.length; q++) {
+            var item = drawQueue[q];
+
+            if (item.type === 'rung') {
+              // Map z (-radius..+radius) to depthNorm (0=far, 1=near)
+              var rNorm = Math.max(0, Math.min(1, 0.5 - item.z / (radius * 2.4)));
+              var rAlpha = 0.08 + rNorm * 0.24;
+
+              ctx.beginPath();
+              ctx.moveTo(item.a.x, item.a.y);
+              ctx.lineTo(item.b.x, item.b.y);
+              ctx.strokeStyle = 'rgba(56, 189, 248, ' + rAlpha.toFixed(3) + ')';
+              ctx.lineWidth = 0.75 + rNorm * 0.85;
+              ctx.lineCap = 'round';
+              ctx.stroke();
+
+              // Subtle midpoint hydrogen-bond accent
+              var mx = (item.a.x + item.b.x) * 0.5;
+              var my = (item.a.y + item.b.y) * 0.5;
+              ctx.beginPath();
+              ctx.arc(mx, my, 0.85 + rNorm * 0.9, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(56, 189, 248, ' + (rAlpha * 1.15).toFixed(3) + ')';
+              ctx.fill();
+
+            } else if (item.type === 'backbone') {
+              var bNorm = Math.max(0, Math.min(1, 0.5 - item.z / (radius * 2.3)));
+              var bAlpha = 0.12 + bNorm * 0.36;
+              ctx.beginPath();
+              ctx.moveTo(item.a.x, item.a.y);
+              ctx.lineTo(item.b.x, item.b.y);
+              ctx.strokeStyle = item.strand === 0
+                ? 'rgba(56, 189, 248, ' + bAlpha.toFixed(3) + ')'
+                : 'rgba(14, 165, 233, ' + bAlpha.toFixed(3) + ')';
+              ctx.lineWidth = 1.0 + bNorm * 1.4;
+              ctx.lineCap = 'round';
+              ctx.stroke();
+
+            } else if (item.type === 'node') {
+              var nNorm = Math.max(0, Math.min(1, 0.5 - item.z / (radius * 2.2)));
+              // Subtle depth-of-field: far nodes softer/diffuse, near nodes crisp/luminous
+              var haloRadius = (7 + nNorm * 10) * item.pt.scale;
+              var haloAlpha = 0.20 + nNorm * 0.65;
+              var sprite = (item.strand === 0 || nNorm > 0.55) ? spriteBright : spriteDeep;
+
+              ctx.save();
+              ctx.globalAlpha = haloAlpha;
+              ctx.drawImage(
+                sprite,
+                item.pt.x - haloRadius,
+                item.pt.y - haloRadius,
+                haloRadius * 2,
+                haloRadius * 2
+              );
+              ctx.restore();
+
+              // Crisp bright nucleotide core on nearer nodes
+              var coreRadius = (1.5 + nNorm * 2.3) * item.pt.scale;
+              ctx.beginPath();
+              ctx.arc(item.pt.x, item.pt.y, coreRadius, 0, Math.PI * 2);
+              ctx.fillStyle = nNorm > 0.45
+                ? 'rgba(248, 250, 252, ' + (0.45 + nNorm * 0.50).toFixed(3) + ')'
+                : 'rgba(56, 189, 248, ' + (0.28 + nNorm * 0.40).toFixed(3) + ')';
+              ctx.fill();
+
+            } else if (item.type === 'particle') {
+              var pRadius = item.size * 3.8;
+              ctx.save();
+              ctx.globalAlpha = item.alpha;
+              ctx.drawImage(
+                item.bright ? spriteBright : spriteDeep,
+                item.x - pRadius,
+                item.y - pRadius,
+                pRadius * 2,
+                pRadius * 2
+              );
+              ctx.restore();
+            }
+          }
+        }
+
+        function tick(now) {
+          if (!lastTime) lastTime = now;
+          var dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+          lastTime = now;
+
+          renderFrame(dt);
+
+          if (!reducedMotionQuery.matches && isVisible && !document.hidden) {
+            rafId = window.requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+          }
+        }
+
+        function startLoop() {
+          if (reducedMotionQuery.matches) {
+            if (rafId) {
+              window.cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            renderFrame(0);
+            return;
+          }
+          if (!rafId && isVisible && !document.hidden) {
+            lastTime = 0;
+            rafId = window.requestAnimationFrame(tick);
+          }
+        }
+
+        function stopLoop() {
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+
+        if (isFinePointer) {
+          window.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse' || reducedMotionQuery.matches) return;
+            var rect = heroSection.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            var relX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            var relY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            targetParallaxX = Math.max(-1, Math.min(1, relX));
+            targetParallaxY = Math.max(-1, Math.min(1, relY));
+          }, { passive: true });
+        }
+
+        if ('ResizeObserver' in window) {
+          var ro = new ResizeObserver(function () { resize(); });
+          ro.observe(heroSection);
+        } else {
+          window.addEventListener('resize', resize, { passive: true });
+        }
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            isVisible = entries[0] ? entries[0].isIntersecting : true;
+            if (isVisible) startLoop();
+            else stopLoop();
+          }, { threshold: 0.02 });
+          io.observe(heroSection);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) stopLoop();
+          else startLoop();
+        });
+
+        if (typeof reducedMotionQuery.addEventListener === 'function') {
+          reducedMotionQuery.addEventListener('change', function () {
+            startLoop();
+          });
+        }
+
+        resize();
+        startLoop();
+      }
+
+      /* --------------------------------------------------------------------
+       * 2. Hero Percentage & Progress Bar Smooth Entry Animation
+       * ------------------------------------------------------------------ */
+      function animateHeroProgress(targetPct) {
+        var readoutEl = document.getElementById('hero-pct-readout');
+        var barFillEl = document.getElementById('hero-bar-fill');
+        var beaconEl = document.getElementById('hero-bar-beacon');
+        var progressBarEl = document.getElementById('hero-progressbar');
+
+        var clamped = Math.max(0, Math.min(100, Number(targetPct) || 0));
+
+        if (progressBarEl) {
+          progressBarEl.setAttribute('aria-valuenow', String(clamped));
+          progressBarEl.setAttribute('aria-label', 'Global cancer vaccine progress toward first approval: ' + clamped + '%');
+        }
+
+        if (beaconEl) {
+          beaconEl.classList.remove('opacity-0');
+          beaconEl.classList.add('opacity-100');
+        }
+
+        if (reducedMotionQuery.matches) {
+          if (readoutEl) readoutEl.textContent = clamped + '%';
+          if (barFillEl) barFillEl.style.width = clamped + '%';
+          if (beaconEl) beaconEl.style.left = clamped + '%';
+          return;
+        }
+
+        var duration = 1350;
+        var startTs = null;
+
+        function step(ts) {
+          if (startTs === null) startTs = ts;
+          var elapsed = ts - startTs;
+          var t = Math.min(1, elapsed / duration);
+          // Smooth cubic ease-out
+          var eased = 1 - Math.pow(1 - t, 3);
+          var current = clamped * eased;
+
+          if (readoutEl) readoutEl.textContent = Math.round(current) + '%';
+          if (barFillEl) barFillEl.style.width = current.toFixed(2) + '%';
+          if (beaconEl) beaconEl.style.left = current.toFixed(2) + '%';
+
+          if (t < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            if (readoutEl) readoutEl.textContent = clamped + '%';
+            if (barFillEl) barFillEl.style.width = clamped + '%';
+            if (beaconEl) beaconEl.style.left = clamped + '%';
+          }
+        }
+
+        window.requestAnimationFrame(step);
+      }
+
+      /* --------------------------------------------------------------------
+       * 3. Dynamic Rendering Wired to ./data/trials.json
+       * ------------------------------------------------------------------ */
+      function renderTicker(tickerItems) {
+        var marquee = document.getElementById('live-ticker-marquee');
+        if (!marquee || !Array.isArray(tickerItems) || tickerItems.length === 0) return;
+
+        var itemsHtml = tickerItems.map(function (item) {
+          return (
+            '<span class="font-mono text-mono-sm text-text-secondary whitespace-nowrap tabular-nums">' +
+              '<strong class="text-primary-glow font-mono text-mono-sm">' + escapeHtml(item.date) + ':</strong> ' +
+              escapeHtml(item.text) +
+            '</span>' +
+            '<span class="text-border-subtle" aria-hidden="true">&bull;</span>'
+          );
+        }).join('');
+
+        marquee.innerHTML =
+          '<div class="flex items-center gap-8 shrink-0">' + itemsHtml + '</div>' +
+          '<div class="flex items-center gap-8 shrink-0" aria-hidden="true">' + itemsHtml + '</div>';
+      }
+
+      function renderTimeline(rubricItems, activeStageStep) {
+        var track = document.getElementById('hero-timeline-track');
+        if (!track || !Array.isArray(rubricItems) || rubricItems.length === 0) return;
+
+        var sortedRubric = rubricItems.slice().sort(function (a, b) {
+          return (Number(a.stage) || 0) - (Number(b.stage) || 0);
+        });
+
+        var total = sortedRubric.length;
+        var clampedStage = Math.max(1, Math.min(total, Number(activeStageStep) || 1));
+        var linePct = total > 1 ? (((clampedStage - 1) / (total - 1)) * 100) : 100;
+
+        var nodesHtml = sortedRubric.map(function (step) {
+          var stageNum = Number(step.stage) || 0;
+          var rangeText = String(step.range || '').replace('-', '\u2013');
+          var isCompleted = stageNum < clampedStage;
+          var isActive = stageNum === clampedStage;
+
+          var dotHtml = '';
+          var rangeClass = 'text-text-secondary';
+          var labelClass = 'text-text-secondary';
+          var currentAttr = '';
+
+          if (isCompleted) {
+            dotHtml =
+              '<span class="w-4 h-4 rounded-full bg-primary border-2 border-primary-glow flex items-center justify-center">' +
+                '<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>' +
+              '</span>';
+            rangeClass = 'text-primary-glow';
+            labelClass = 'text-on-surface';
+          } else if (isActive) {
+            dotHtml = '<span class="w-4 h-4 rounded-full bg-primary-glow border-2 border-on-canvas animate-pulse"></span>';
+            rangeClass = 'text-primary-glow';
+            labelClass = 'text-primary-glow';
+            currentAttr = ' aria-current="step"';
+          } else {
+            dotHtml = '<span class="w-4 h-4 rounded-full bg-surface-track border-2 border-border-subtle opacity-60"></span>';
+          }
+
+          return (
+            '<div role="listitem"' + currentAttr + ' class="relative z-10 flex flex-col items-center text-center gap-1.5">' +
+              dotHtml +
+              '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm ' + rangeClass + ' tabular-nums">' + escapeHtml(rangeText) + '</span>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm ' + labelClass + '">' + escapeHtml(step.label) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        track.innerHTML =
+          '<div class="hidden md:block absolute top-4 -translate-y-1/2 left-[8.333%] right-[8.333%] h-0.5 bg-border-subtle z-0" aria-hidden="true">' +
+            '<div id="hero-timeline-fill" class="h-full bg-primary-glow transition-all duration-1000 ease-out" style="width: 0%;"></div>' +
+          '</div>' +
+          nodesHtml;
+
+        var fillEl = document.getElementById('hero-timeline-fill');
+        if (fillEl) {
+          if (reducedMotionQuery.matches) {
+            fillEl.style.width = linePct.toFixed(1) + '%';
+          } else {
+            window.requestAnimationFrame(function () {
+              fillEl.style.width = linePct.toFixed(1) + '%';
+            });
+          }
+        }
+      }
+
+      function renderCards(sortedCandidates) {
+        var grid = document.getElementById('telemetry-card-grid');
+        if (!grid) return;
+
+        if (!sortedCandidates.length) {
+          grid.innerHTML =
+            '<div class="md:col-span-2 bg-surface border border-border-subtle rounded-lg p-6 text-center font-body text-body-md text-text-secondary">' +
+              'No clinical trials match the selected filter.' +
+            '</div>';
+          return;
+        }
+
+        var cardsHtml = sortedCandidates.map(function (c, idx) {
+          var pct = Math.max(0, Math.min(100, Number(c.progress_percent) || 0));
+          var stageStep = Number(c.stage_step) || 0;
+          var isFrontRunner = pct >= 85;
+          var phaseGroup = stageStep >= 4 ? 'phase3' : 'phase2';
+          var safeSourceUrl = sanitizeUrl(c.source_url);
+          var shortDate = formatMilestoneDate(c.last_milestone_date, false);
+          var fullDate = formatMilestoneDate(c.last_milestone_date, true);
+
+          var cardBorderClass = isFrontRunner
+            ? 'bg-surface border border-border-subtle border-t-2 border-t-primary-glow/80 rounded-lg p-5 flex flex-col gap-3.5'
+            : 'bg-surface border border-border-subtle rounded-lg p-5 flex flex-col gap-3.5';
+
+          var statusBadgeHtml;
+          if (isFrontRunner) {
+            statusBadgeHtml =
+              '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/15 border border-primary-glow/30 text-primary-glow">' +
+                '<span class="w-1.5 h-1.5 rounded-full bg-primary-glow animate-pulse shrink-0" aria-hidden="true"></span>' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + escapeHtml(c.phase) + '</span>' +
+              '</span>';
+          } else if (stageStep >= 4) {
+            statusBadgeHtml =
+              '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-elevated border border-border-subtle text-primary-glow">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + escapeHtml(c.phase) + '</span>' +
+              '</span>';
+          } else {
+            statusBadgeHtml =
+              '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-elevated border border-border-subtle text-text-secondary">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + escapeHtml(c.phase) + '</span>' +
+              '</span>';
+          }
+
+          var beaconDotHtml = isFrontRunner
+            ? '<span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full cure-beacon-tip animate-pulse z-20" style="left: ' + pct + '%;"></span>'
+            : '';
+
+          var openAttr = idx === 0 ? ' open' : '';
+
+          return (
+            '<article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-phase-group="' + phaseGroup + '" class="' + cardBorderClass + '">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<div class="flex flex-col gap-0.5 min-w-0">' +
+                  '<h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">' + escapeHtml(c.cancer_type) + '</h3>' +
+                  '<p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">' + escapeHtml(c.vaccine_name) + ' &middot; ' + escapeHtml(c.sponsor) + '</p>' +
+                '</div>' +
+                '<span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary-glow tabular-nums shrink-0">' + pct + '%</span>' +
+              '</div>' +
+
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                statusBadgeHtml +
+                '<span data-design-text-token="mono-sm" title="Last milestone: ' + escapeHtml(fullDate) + '" class="font-mono text-mono-sm text-text-secondary tabular-nums shrink-0">' + escapeHtml(shortDate) + '</span>' +
+              '</div>' +
+
+              '<div class="relative w-full h-3 rounded-full bg-surface-track border border-border-subtle p-0.5" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + escapeHtml(c.cancer_type) + ' vaccine progress: ' + pct + '%">' +
+                '<div class="pointer-events-none absolute inset-y-0 left-0 right-0 z-10" aria-hidden="true">' +
+                  '<div class="absolute top-0 bottom-0 border-l border-on-canvas/20" style="left: 20%;"></div>' +
+                  '<div class="absolute top-0 bottom-0 border-l border-on-canvas/20" style="left: 40%;"></div>' +
+                  '<div class="absolute top-0 bottom-0 border-l border-on-canvas/20" style="left: 65%;"></div>' +
+                  '<div class="absolute top-0 bottom-0 border-l border-primary-glow/50" style="left: 85%;"></div>' +
+                '</div>' +
+                '<div class="h-full rounded-full cure-bar-mini" style="width: ' + pct + '%;"></div>' +
+                beaconDotHtml +
+              '</div>' +
+
+              '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">' +
+                escapeHtml(c.headline) +
+              '</p>' +
+
+              '<details' + openAttr + ' class="group border-t border-border-subtle pt-3">' +
+                '<summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-glow">' +
+                  '<span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded bg-primary/15 border border-primary-glow/30 font-mono text-mono-sm text-primary-glow tabular-nums">' + escapeHtml(c.nct_id) + '</span>' +
+                  '<span class="inline-flex items-center gap-1 text-text-secondary group-open:text-primary-glow transition-colors duration-state-change ease-state-change">' +
+                    '<span data-design-text-token="label-sm" class="font-label text-label-sm">Trial Summary</span>' +
+                    '<span class="material-symbols-outlined text-body-md transition-transform duration-drawer-expand ease-drawer-expand group-open:rotate-180" aria-hidden="true">expand_more</span>' +
+                  '</span>' +
+                  '<a href="' + escapeHtml(safeSourceUrl) + '" target="_blank" rel="noopener noreferrer" data-verify-link="true" class="inline-flex items-center text-primary-glow hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-glow rounded">' +
+                    '<span data-design-text-token="label-sm" class="font-label text-label-sm">Verify &#8599;</span>' +
+                  '</a>' +
+                '</summary>' +
+                '<div class="mt-3 bg-surface-elevated border border-border-subtle rounded p-3.5">' +
+                  '<p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">' +
+                    escapeHtml(c.summary) +
+                  '</p>' +
+                '</div>' +
+              '</details>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.innerHTML = cardsHtml;
+
+        // Prevent clicking Verify link from toggling the enclosing <details>
+        grid.querySelectorAll('[data-verify-link="true"]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.stopPropagation();
+          });
+        });
+      }
+
+      function wireFilterTabs(counts) {
+        var labelAll = document.getElementById('filter-label-all');
+        var labelPhase3 = document.getElementById('filter-label-phase3');
+        var labelPhase2 = document.getElementById('filter-label-phase2');
+
+        if (labelAll) labelAll.textContent = 'All (' + counts.all + ')';
+        if (labelPhase3) labelPhase3.textContent = 'Phase 3 & Review (' + counts.phase3 + ')';
+        if (labelPhase2) labelPhase2.textContent = 'Phase 2 (' + counts.phase2 + ')';
+
+        var buttons = document.querySelectorAll('[data-filter-btn]');
+        var activeClasses = ['bg-primary', 'text-on-primary'];
+        var inactiveClasses = ['bg-surface', 'border', 'border-border-subtle', 'text-text-secondary', 'hover:text-on-surface', 'hover:border-primary-glow/40'];
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var filter = btn.getAttribute('data-filter-btn');
+            var cards = document.querySelectorAll('#telemetry-card-grid article[data-phase-group]');
+
+            buttons.forEach(function (b) {
+              var isActive = b === btn;
+              b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+              activeClasses.forEach(function (c) { b.classList.toggle(c, isActive); });
+              inactiveClasses.forEach(function (c) { b.classList.toggle(c, !isActive); });
+            });
+
+            cards.forEach(function (card) {
+              var group = card.getAttribute('data-phase-group');
+              var show = filter === 'all' || group === filter;
+              card.classList.toggle('hidden', !show);
+            });
+          });
+        });
+      }
+
+      function renderErrorState(message) {
+        var grid = document.getElementById('telemetry-card-grid');
+        var titleEl = document.getElementById('hero-vaccine-title');
+        var metaEl = document.getElementById('hero-lead-meta');
+        var syncEl = document.getElementById('api-sync-label');
+
+        if (syncEl) syncEl.textContent = 'Last API Sync: Unavailable';
+        if (titleEl) titleEl.textContent = 'Clinical trial telemetry is temporarily unavailable.';
+        if (metaEl) metaEl.textContent = 'Could not fetch ./data/trials.json';
+
+        if (grid) {
+          grid.innerHTML =
+            '<div class="md:col-span-2 bg-surface-elevated border border-primary-glow/30 rounded-lg p-6 flex flex-col gap-2">' +
+              '<h3 class="font-title text-title-md text-on-surface">Unable to Load Live Trial Data</h3>' +
+              '<p class="font-body text-body-md text-text-secondary">' + escapeHtml(message) + '</p>' +
+            '</div>';
+        }
+      }
+
+      function loadTrialsData() {
+        fetch('./data/trials.json', { cache: 'no-cache' })
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error('HTTP ' + response.status + ' while fetching ./data/trials.json');
+            }
+            return response.json();
+          })
+          .then(function (data) {
+            var site = data && data.site ? data.site : {};
+            var candidates = Array.isArray(data && data.candidates) ? data.candidates : [];
+            var rubric = Array.isArray(data && data.rubric) ? data.rubric : [];
+            var ticker = Array.isArray(data && data.ticker) ? data.ticker : [];
+
+            // Last API Sync badge
+            var syncEl = document.getElementById('api-sync-label');
+            if (syncEl && site.last_checked) {
+              syncEl.textContent = 'Last API Sync: ' + formatSyncDate(site.last_checked);
+            }
+
+            // Sticky top ticker
+            renderTicker(ticker);
+
+            // Sort candidates by progress_percent descending (lead candidate breaks ties)
+            var leadId = site.lead_candidate_id || '';
+            var sortedCandidates = candidates.slice().sort(function (a, b) {
+              var pctDiff = (Number(b.progress_percent) || 0) - (Number(a.progress_percent) || 0);
+              if (pctDiff !== 0) return pctDiff;
+              if (a.nct_id === leadId) return -1;
+              if (b.nct_id === leadId) return 1;
+              var stageDiff = (Number(b.stage_step) || 0) - (Number(a.stage_step) || 0);
+              if (stageDiff !== 0) return stageDiff;
+              return String(b.last_milestone_date || '').localeCompare(String(a.last_milestone_date || ''));
+            });
+
+            // Identify lead candidate
+            var lead = sortedCandidates.find(function (c) {
+              return c.nct_id === leadId;
+            }) || sortedCandidates[0] || null;
+
+            // Populate Hero Centerpiece
+            if (lead) {
+              var heroTitle = document.getElementById('hero-vaccine-title');
+              var heroMeta = document.getElementById('hero-lead-meta');
+              if (heroTitle) {
+                heroTitle.textContent = String(lead.headline || '');
+              }
+              if (heroMeta) {
+                heroMeta.textContent =
+                  'Lead Candidate: ' +
+                  String(lead.cancer_type || '') +
+                  ' (' + String(lead.vaccine_name || '') + ')' +
+                  ' \u00B7 ' +
+                  String(lead.phase || '');
+              }
+
+              animateHeroProgress(lead.progress_percent);
+              renderTimeline(rubric, lead.stage_step);
+            }
+
+            // Populate 3-column Hero telemetry stats
+            var totalEl = document.getElementById('stat-total-trials');
+            var passedEl = document.getElementById('stat-passed-phase3');
+            var approvalEl = document.getElementById('stat-earliest-approval');
+
+            var passedCount = sortedCandidates.filter(function (c) {
+              return Number(c.stage_step) >= 5;
+            }).length;
+
+            if (totalEl) totalEl.textContent = String(sortedCandidates.length);
+            if (passedEl) passedEl.textContent = String(passedCount);
+            if (approvalEl) approvalEl.textContent = '2027';
+
+            // Filter counts: stage_step >= 4 for Phase 3 & Review, stage_step <= 3 for Phase 2
+            var phase3Count = sortedCandidates.filter(function (c) {
+              return Number(c.stage_step) >= 4;
+            }).length;
+            var phase2Count = sortedCandidates.filter(function (c) {
+              return Number(c.stage_step) <= 3;
+            }).length;
+
+            renderCards(sortedCandidates);
+            wireFilterTabs({
+              all: sortedCandidates.length,
+              phase3: phase3Count,
+              phase2: phase2Count
+            });
+          })
+          .catch(function (err) {
+            renderErrorState(
+              'Unable to retrieve ./data/trials.json (' + (err && err.message ? err.message : 'network error') + '). If previewing locally, serve this directory over HTTP or view on GitHub Pages.'
+            );
+          });
+      }
+
+      initHelixCanvas();
+      loadTrialsData();
+    })();
+  </script>
+</body>
+</html>

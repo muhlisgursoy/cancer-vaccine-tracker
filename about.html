@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — CancerCure.live</title>
+  <meta name="description" content="Why CancerCure.live exists: making verified therapeutic cancer vaccine clinical trial milestones understandable in 3 seconds without clickbait or industry affiliation.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="canonical" href="https://cancercure.live/about.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338BDF8' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpath d='M18 16c10 10 18 22 28 32M46 16c-10 10-18 22-28 32' stroke='%2338BDF8' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='22' y1='22' x2='42' y2='22' stroke='%230EA5E9' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='26' y1='32' x2='38' y2='32' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='22' y1='42' x2='42' y2='42' stroke='%230EA5E9' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CancerCure.live">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://cancercure.live/about.html">
+  <meta property="og:title" content="About — CancerCure.live">
+  <meta property="og:description" content="Independent, non-affiliated clinical cancer vaccine tracker designed to make verified oncology breakthroughs clear in 3 seconds.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:url" content="https://cancercure.live/about.html">
+  <meta name="twitter:title" content="About — CancerCure.live">
+  <meta name="twitter:description" content="Why CancerCure.live exists, our independent non-affiliated operation, and how to submit trial feedback.">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#0B1120',
+        'on-canvas': '#F8FAFC',
+        'surface': '#111827',
+        'on-surface': '#F8FAFC',
+        'surface-elevated': '#0D1424',
+        'on-surface-elevated': '#F8FAFC',
+        'surface-track': '#070B14',
+        'on-surface-track': '#F8FAFC',
+        'border-subtle': '#1E293B',
+        'primary': '#0EA5E9',
+        'on-primary': '#0B1120',
+        'primary-glow': '#38BDF8',
+        'text-secondary': '#94A3B8',
+        'text-muted': '#64748B',
+        'success': '#10B981',
+        'on-success': '#0B1120',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"JetBrains Mono"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['64px', { lineHeight: '68px', letterSpacing: '-2px', fontWeight: '800' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-expand': '220ms',
+        'shimmer': '2800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-expand': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .canvas-radial-bg {
+      background-color: #0B1120;
+      background-image: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(14, 165, 233, 0.14), transparent 70%);
+    }
+
+    .ticker-marquee {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 48s linear infinite;
+    }
+
+    .ticker-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-marquee,
+      .animate-pulse {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased">
+  <div class="min-h-screen canvas-radial-bg flex flex-col">
+
+    <!-- 1. Sticky Top Ticker Bar (Shared Shell) -->
+    <header class="sticky top-0 z-30 w-full bg-surface-elevated border-b border-border-subtle">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-11 flex items-center gap-3">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 border border-primary-glow/30 text-primary-glow">
+          <span class="w-2 h-2 rounded-full bg-primary-glow animate-pulse" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase whitespace-nowrap">Live Clinical Tracker</span>
+        </span>
+
+        <div class="relative flex-1 overflow-hidden" aria-label="Recent clinical trial milestones">
+          <div id="live-ticker-marquee" class="ticker-marquee flex items-center gap-8">
+            <div class="flex items-center gap-8 shrink-0">
+              <span class="font-mono text-mono-sm text-text-secondary whitespace-nowrap tabular-nums">
+                Syncing verified clinical milestones from ClinicalTrials.gov&hellip;
+              </span>
+            </div>
+            <div class="flex items-center gap-8 shrink-0" aria-hidden="true">
+              <span class="font-mono text-mono-sm text-text-secondary whitespace-nowrap tabular-nums">
+                Syncing verified clinical milestones from ClinicalTrials.gov&hellip;
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Reading Container (max-w-3xl) -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-section">
+
+      <!-- 2. Minimal Brand Row (Shared with Homepage) -->
+      <section aria-label="Brand and API sync status" class="flex flex-wrap items-center justify-between gap-4">
+        <a href="index.html" class="inline-flex items-center gap-2.5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-glow rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary/15 border border-primary-glow/30 text-primary-glow">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">biotech</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-canvas tracking-tight">
+            CancerCure<span class="text-primary-glow">.live</span>
+          </span>
+        </a>
+
+        <!-- COMPONENT: badge-metadata -->
+        <span data-component-id="badge-metadata" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary tabular-nums">
+          <span class="material-symbols-outlined text-body-md text-primary-glow" aria-hidden="true">sync</span>
+          <span id="api-sync-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm">Last API Sync: Loading&hellip;</span>
+        </span>
+      </section>
+
+      <!-- Back Navigation & Page Heading -->
+      <section aria-labelledby="about-title" class="flex flex-col gap-4">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface border border-border-subtle text-primary-glow hover:border-primary-glow/45 hover:bg-surface-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-glow">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">&larr; Back to Live Tracker</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary-glow">
+            Mission &amp; Independence
+          </span>
+          <h1 id="about-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-canvas text-balance">
+            About CancerCure.live
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary text-pretty">
+            Making verified therapeutic cancer vaccine milestones understandable in 3 seconds &mdash; without hype, clickbait, or opaque clinical jargon.
+          </p>
+        </div>
+      </section>
+
+      <!-- About Content Cards -->
+      <section aria-label="Mission, independence, and contact details" class="flex flex-col gap-5">
+
+        <!-- Card 1: Why CancerCure.live Exists -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-subtle rounded-lg p-6 flex flex-col gap-3">
+          <header class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-md text-primary-glow" aria-hidden="true">visibility</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+              Why CancerCure.live Exists
+            </h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            Most public news about cancer breakthroughs falls into one of two extremes: sensationalized headlines declaring a &ldquo;miracle cure&rdquo; based on early petri-dish or mouse experiments, or dense medical journal abstracts that take an oncology degree to parse.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            CancerCure.live was built to give patients, families, and curious readers an honest, verifiable answer in three seconds. By mapping flagship therapeutic cancer vaccine trials directly onto a calibrated 0&ndash;100% progress bar &mdash; and linking every single card straight to its official ClinicalTrials.gov registry record &mdash; anyone can see how close modern mRNA and peptide vaccines genuinely are to regulatory approval across different cancer types.
+          </p>
+        </article>
+
+        <!-- Card 2: Independent & Non-Affiliated Operation -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-subtle rounded-lg p-6 flex flex-col gap-3">
+          <header class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-md text-primary-glow" aria-hidden="true">verified_user</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+              Independent &amp; Non-Affiliated Operation
+            </h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            CancerCure.live is operated as an independent public-interest telemetry project. We are <strong class="font-label text-on-surface">not affiliated with, sponsored by, funded by, or endorsed by</strong> any pharmaceutical company, biotechnology trial sponsor, medical institution, or government regulatory agency (including the FDA, EMA, NIH, or ClinicalTrials.gov).
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            Candidate selection and milestone scoring strictly follow the public six-stage rubric documented on our <a href="methodology.html" class="text-primary-glow hover:underline">Methodology &amp; Disclaimer</a> page. No company can pay to list, promote, or alter the progress score of a clinical trial on this site.
+          </p>
+        </article>
+
+        <!-- Card 3: Open, Lightweight Architecture -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-subtle rounded-lg p-6 flex flex-col gap-3">
+          <header class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-md text-primary-glow" aria-hidden="true">code</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+              Fast, Zero-Paywall Public Access
+            </h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            The tracker runs as a fast, lightweight static site hosted on GitHub Pages with no user accounts, no login walls, and no collection of personal medical data. All trial telemetry is structured cleanly from public ClinicalTrials.gov API v2 records and peer-reviewed conference disclosures so it loads reliably on any desktop or mobile connection worldwide.
+          </p>
+        </article>
+
+        <!-- Card 4: Contact, Feedback & Domain Sustainability -->
+        <article id="support" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-elevated border border-primary-glow/30 rounded-lg p-6 flex flex-col gap-4">
+          <header class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-md text-primary-glow" aria-hidden="true">mail</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-elevated">
+              Contact, Trial Tips &amp; Site Sustainability
+            </h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            Spotted a newly announced Phase 2 or Phase 3 cancer vaccine readout, a status update on ClinicalTrials.gov, or a correction we should review? We welcome verifiable trial tips and feedback from researchers, journalists, and readers.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="bg-surface border border-border-subtle rounded p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-text-secondary">Editorial &amp; Trial Updates</span>
+              <a href="mailto:contact@cancercure.live" class="font-mono text-mono-md text-primary-glow hover:underline break-all">contact@cancercure.live</a>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-1">Include the ClinicalTrials.gov NCT ID when submitting a trial update.</span>
+            </div>
+
+            <div class="bg-surface border border-border-subtle rounded p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-text-secondary">Domain Renewal &amp; Upkeep</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">100% Free &amp; Open Access</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-1">Operating costs (annual <code class="font-mono text-primary-glow">.live</code> domain renewal and automated registry checks) are kept minimal and supported through non-intrusive ads. See our <a href="privacy.html" class="text-primary-glow hover:underline">Privacy Policy</a>.</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty border-t border-border-subtle pt-3">
+            <strong class="font-label text-on-canvas">Please note:</strong> We cannot provide personal medical guidance, interpret test results, or assess individual eligibility for clinical trials. Please speak directly with a licensed oncologist or the clinical trial coordinator listed on the official ClinicalTrials.gov study page.
+          </p>
+        </article>
+
+      </section>
+
+      <!-- Shared Footer (Identical to Homepage) -->
+      <footer class="border-t border-border-subtle pt-6 pb-4 flex flex-col gap-4">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+          <strong class="font-label text-on-canvas">Not Medical Advice:</strong> CancerCure.live is an independent clinical trial telemetry tracker for informational purposes only. It does not provide medical advice, diagnosis, or treatment recommendations &mdash; always consult a qualified oncologist regarding clinical trial eligibility.
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-5">
+            <a href="methodology.html" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary hover:text-primary-glow transition-colors duration-state-change ease-state-change">Methodology &amp; Disclaimer</a>
+            <a href="about.html" aria-current="page" data-design-text-token="body-md" class="font-body text-body-md text-primary-glow">About</a>
+            <a href="privacy.html" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary hover:text-primary-glow transition-colors duration-state-change ease-state-change">Privacy Policy</a>
+          </nav>
+          <a href="about.html#support" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary hover:text-primary-glow transition-colors duration-state-change ease-state-change">
+            Support Domain Renewal
+          </a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatSyncDate(isoString) {
+        var dt = new Date(isoString);
+        if (isNaN(dt.getTime())) return 'Unavailable';
+        return new Intl.DateTimeFormat('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          timeZone: 'UTC'
+        }).format(dt) + ' (UTC)';
+      }
+
+      fetch('./data/trials.json', { cache: 'no-cache' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          var syncEl = document.getElementById('api-sync-label');
+          if (syncEl && data && data.site && data.site.last_checked) {
+            syncEl.textContent = 'Last API Sync: ' + formatSyncDate(data.site.last_checked);
+          }
+
+          var marquee = document.getElementById('live-ticker-marquee');
+          var tickerItems = Array.isArray(data && data.ticker) ? data.ticker : [];
+          if (marquee && tickerItems.length > 0) {
+            var html = tickerItems.map(function (item) {
+              return (
+                '<span class="font-mono text-mono-sm text-text-secondary whitespace-nowrap tabular-nums">' +
+                  '<strong class="text-primary-glow font-mono text-mono-sm">' + escapeHtml(item.date) + ':</strong> ' +
+                  escapeHtml(item.text) +
+                '</span>' +
+                '<span class="text-border-subtle" aria-hidden="true">&bull;</span>'
+              );
+            }).join('');
+            marquee.innerHTML =
+              '<div class="flex items-center gap-8 shrink-0">' + html + '</div>' +
+              '<div class="flex items-center gap-8 shrink-0" aria-hidden="true">' + html + '</div>';
+          }
+        })
+        .catch(function () {
+          var syncEl = document.getElementById('api-sync-label');
+          if (syncEl) syncEl.textContent = 'Last API Sync: Unavailable';
+        });
+    })();
+  </script>
+</body>
+</html>
