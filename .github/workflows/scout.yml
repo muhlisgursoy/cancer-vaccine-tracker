@@ -1,0 +1,53 @@
+name: Daily ClinicalTrials.gov Scout
+
+on:
+  schedule:
+    # Runs daily at 08:00 UTC (11:00 TRT)
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run ClinicalTrials.gov Scout
+        id: scout
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: 'gemini-3.6-flash'
+        run: python scripts/update_trials.py
+
+      - name: Open Pull Request for Clinical Changes
+        if: steps.scout.outputs.clinical_changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: scout/clinical-update
+          delete-branch: true
+          commit-message: 'data: verified ClinicalTrials.gov update'
+          title: ${{ steps.scout.outputs.has_halt == 'true' && 'ALERT: Clinical Trial Halt Detected — Review Required' || 'Clinical Scout: Verified Trial Update Detected' }}
+          body-path: scout_pr_body.md
+          add-paths: data/trials.json
+
+      - name: Commit Daily Sync Heartbeat (No Clinical Changes)
+        if: steps.scout.outputs.clinical_changed != 'true'
+        run: |
+          git config user.name "cancercure-scout[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/trials.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily ClinicalTrials.gov sync heartbeat"
+            git push
+          fi
