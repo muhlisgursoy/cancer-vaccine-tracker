@@ -3,7 +3,7 @@ name: Daily ClinicalTrials.gov Scout
 on:
   schedule:
     # Runs daily at 08:00 UTC (11:00 TRT)
-    - cron: '0 8 * * *'
+    - cron: '23 8 * * *'
   workflow_dispatch:
 
 permissions:
